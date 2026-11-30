@@ -121,7 +121,7 @@ public class CombatFormula : MonoBehaviour
 		float CritAttempt = Random.Range(0.0F, 100.0F);
 		int Crit = 1;
 
-		if ((A.equippedWeapon.type.crit + A.unitStats.skill/2) - (B.unitStats.luck) > CritAttempt)
+		if ((A.equippedWeapon.crit + A.unitStats.skill/2) - (B.unitStats.luck) > CritAttempt)
 		{
 			Crit = 3;
 		}
@@ -189,17 +189,17 @@ public class CombatFormula : MonoBehaviour
 		Mult = 3;
 		}
 
-		return unit.unitStats.attack + (Mult)*(unit.equippedWeapon.type.might+E);
+		return unit.unitStats.attack + (Mult)*(unit.equippedWeapon.might+E);
 	}
 
 	private int CalcHit(Unit unit, int E)
 	{
-		return unit.equippedWeapon.type.hit + 2 * unit.unitStats.skill + (unit.unitStats.luck / 2) + (E * 10);
+		return unit.equippedWeapon.hit + 2 * unit.unitStats.skill + (unit.unitStats.luck / 2) + (E * 10);
 	}
 
 	private int CalcAttackSpeed(Unit unit)
 	{
-		if (unit.unitStats.constitution > unit.equippedWeapon.type.weight)
+		if (unit.unitStats.constitution > unit.equippedWeapon.weight)
 		{
 			if (unit.unitStats.speed > 0)
 			{
@@ -210,7 +210,7 @@ public class CombatFormula : MonoBehaviour
 		{
 			if (unit.unitStats.speed > 0)
 			{
-				return unit.unitStats.speed + unit.unitStats.constitution - unit.equippedWeapon.type.weight;
+				return unit.unitStats.speed + unit.unitStats.constitution - unit.equippedWeapon.weight;
 			}
 		}
 	return 0;
