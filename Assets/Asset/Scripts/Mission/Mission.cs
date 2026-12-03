@@ -1,5 +1,7 @@
-/*using System.Collections.Generic;
-public class MissionData
+using System.Collections.Generic;
+using UnityEngine;
+
+public class Mission: MonoBehavior
 {
 public string MissionID;
 public string MissionName;
@@ -8,8 +10,8 @@ public string StoryDescription;
 
 public string BattlefieldMap;
 
-public List<GridPosition> PlayerDeploymentPositions;
-public List<GridPosition> EnemyDeploymentPositions;
+public List<Vector2Int> PlayerDeploymentPositions;
+public List<Vector2Int> EnemyDeploymentPositions;
 
 public List<Unit> AvailablePlayerUnits;
 public List<Unit> EnemyUnits;
@@ -20,5 +22,5 @@ public List<MissionObjective> Objectives;
 
 public MissionReward Rewards;
 
-public List<StoryEvent> StoryEvents;
-}*/
+public List<string> StoryEvents;
+}

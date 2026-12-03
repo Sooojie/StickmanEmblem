@@ -1,5 +1,5 @@
 using UnityEngine;
-
+[System.Serializable]
 public class MissionObjective
 {
     public MissionObjectiveType ObjectiveType;
@@ -12,5 +12,5 @@ public class MissionObjective
 
     public int RequiredTurns;
 
-    public bool Completed;
+    public bool IsCompleted;
 }
