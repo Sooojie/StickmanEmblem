@@ -1,13 +1,23 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-[CreateAssetMenu(menuName = "Objectives/Defeat All Enemies")]
-public class DefeatAllEnemiesObjective : MissionObjective
+public class DefeatAllEnemies: MissionObjective
 {
-    public int totalEnemies;
-    public List<Unit> Enemies;
-    public bool CheckCompletion(BattleManager battleManager)
+    public DefeatAllEnemies(List<Unit> allEnemies)
     {
-        return battleManager.EnemyUnits.Count == 0;
+        List<Unit> listOfEnemies = allEnemies;
     }
+
+    public MissionObjectiveType ObjectiveType;
+
+    public string Description;
+
+    public string TargetUnitID;
+
+    public Vector2Int TargetTile;
+
+    public int RequiredTurns;
+
+    public bool IsCompleted;
+
 }
