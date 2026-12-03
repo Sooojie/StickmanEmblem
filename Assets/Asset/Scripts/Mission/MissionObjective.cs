@@ -1,8 +1,59 @@
 using UnityEngine;
 [System.Serializable]
-public class MissionObjective
+public class MissionObjective: MonoBehaviour
 {
-        public MissionObjectiveType ObjectiveType;
+       // public MissionObjectiveType ObjectiveType;
+
+        public string Description;
+
+        public int RequiredTurns; 
+
+        public bool IsCompleted;
+
+    public MissionObjective(string desc, int turns)
+    {
+       // MissionObjectiveType ObjectiveType = objective;
+
+        string Description = desc;
+
+        int RequiredTurns = turns; 
+
+        bool IsCompleted = false;
+    }
+
+    public void setDescription(string desc)
+    {
+        Description = desc;
+    }
+
+    public string getDescription()
+    {
+        return Description;
+    }
+
+        public void setTurns(int turns)
+    {
+        RequiredTurns = turns;
+    }
+
+    public int getRequiredTurns()
+    {
+        return RequiredTurns;
+    }
+
+    public bool missionStatus()
+    {
+        return IsCompleted;
+    }
+
+
+}
+/*
+using UnityEngine;
+[System.Serializable]
+public class MissionObjective: MonoBehaviour
+{
+       // public MissionObjectiveType ObjectiveType;
 
         public string Description;
 
@@ -13,9 +64,9 @@ public class MissionObjective
         public int RequiredTurns; 
 
         public bool IsCompleted;
-    public MissionObjective(MissionObjectiveType objective)
+    public MissionObjective()
     {
-        MissionObjectiveType ObjectiveType = objective;
+      //  MissionObjectiveType ObjectiveType = objective;
 
         string Description = "Complete the objective";
 
@@ -27,9 +78,9 @@ public class MissionObjective
 
         bool IsCompleted = false;
     }
-    public MissionObjective(MissionObjectiveType objective, string desc, string targetUnit, Vector2Int targetSpot, int turns)
+    public MissionObjective(string desc, string targetUnit, Vector2Int targetSpot, int turns)
     {
-        MissionObjectiveType ObjectiveType = objective;
+       // MissionObjectiveType ObjectiveType = objective;
 
         string Description = desc;
 
@@ -47,10 +98,11 @@ public class MissionObjective
         string desc = Description;
     }
 
-    public void setDescription(string Description)
+    public string getDescription(string Description)
     {
-        string desc = Description;
+        return Description;
     }
 
 
 }
+*/

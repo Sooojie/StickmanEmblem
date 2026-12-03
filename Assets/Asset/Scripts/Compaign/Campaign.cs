@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class Campaign : MonoBehaviour
+public class Campaign : Mission
 {
     [Header("Campaign Information")]
     public string CampaignID;
