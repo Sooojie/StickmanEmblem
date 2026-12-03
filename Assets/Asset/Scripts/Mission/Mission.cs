@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class Mission: MonoBehavior
+public class Mission: MonoBehaviour
 {
 public string MissionID;
 public string MissionName;
