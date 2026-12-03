@@ -2,15 +2,32 @@ using UnityEngine;
 [System.Serializable]
 public class MissionObjective
 {
-    public MissionObjectiveType ObjectiveType;
+    public MissionObjective(MissionObjectiveType ObjectiveType)
+    {
+        MissionObjectiveType Objective = ObjectiveType;
 
-    public string Description;
+        string Description = "Complete the objective";
 
-    public string TargetUnitID;
+        string TargetUnitID = "12345";
 
-    public Vector2Int TargetTile;
+        Vector2Int TargetTile = new Vector2Int(0, 0);
 
-    public int RequiredTurns;
+        int RequiredTurns = 0;
 
-    public bool IsCompleted;
+        bool IsCompleted = false;
+    }
+    public MissionObjective(MissionObjectiveType ObjectiveType, string Description, string TargetUnitID, Vector2Int TargetTile, int RequiredTurns)
+    {
+        MissionObjectiveType Objective = ObjectiveType;
+
+        string desc = Description;
+
+        string targetUnit = TargetUnitID;
+
+        Vector2Int targetSpot = TargetTile;
+
+        int turns = RequiredTurns; 
+
+        bool IsCompleted = false;
+    }
 }
