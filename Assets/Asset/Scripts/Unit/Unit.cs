@@ -31,5 +31,10 @@ public class Unit : MonoBehaviour
         gold += amount;
     }
 
+    public int getCurrentHealth()
+    {
+        return unitStats.health;
+    }
+
 
 }

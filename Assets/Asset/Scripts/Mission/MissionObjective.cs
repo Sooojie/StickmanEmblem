@@ -2,9 +2,20 @@ using UnityEngine;
 [System.Serializable]
 public class MissionObjective
 {
-    public MissionObjective(MissionObjectiveType ObjectiveType)
+        public MissionObjectiveType ObjectiveType;
+
+        public string Description;
+
+        public string TargetUnitID;
+
+        public Vector2Int TargetTile;
+
+        public int RequiredTurns; 
+
+        public bool IsCompleted;
+    public MissionObjective(MissionObjectiveType objective)
     {
-        MissionObjectiveType Objective = ObjectiveType;
+        MissionObjectiveType ObjectiveType = objective;
 
         string Description = "Complete the objective";
 
@@ -16,18 +27,30 @@ public class MissionObjective
 
         bool IsCompleted = false;
     }
-    public MissionObjective(MissionObjectiveType ObjectiveType, string Description, string TargetUnitID, Vector2Int TargetTile, int RequiredTurns)
+    public MissionObjective(MissionObjectiveType objective, string desc, string targetUnit, Vector2Int targetSpot, int turns)
     {
-        MissionObjectiveType Objective = ObjectiveType;
+        MissionObjectiveType ObjectiveType = objective;
 
-        string desc = Description;
+        string Description = desc;
 
-        string targetUnit = TargetUnitID;
+        string TargetUnitID = targetUnit;
 
-        Vector2Int targetSpot = TargetTile;
+        Vector2Int TargetTile = targetSpot;
 
-        int turns = RequiredTurns; 
+        int RequiredTurns = turns; 
 
         bool IsCompleted = false;
     }
+
+    public void setDescription(string Description)
+    {
+        string desc = Description;
+    }
+
+    public void setDescription(string Description)
+    {
+        string desc = Description;
+    }
+
+
 }

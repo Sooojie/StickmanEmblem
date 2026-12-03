@@ -18,6 +18,7 @@ public class UnitStats : ScriptableObject
     public int luck;
     public int constitution;
 
+
     [Header("Stats Growth Rate")]
     public int healthGrowth;
     public int attackGrowth;
