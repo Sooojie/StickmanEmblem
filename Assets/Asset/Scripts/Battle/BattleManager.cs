@@ -213,6 +213,16 @@ private void MoveEnemy(UnitController enemy, UnitController target)
 
 
         bool attackerIsPlayer = !attacker.IsEnemy();
+
+        Debug.Log(
+        "COMBAT START: " +
+        attackerUnit.unitName +
+        " attacks " +
+        defenderUnit.unitName +
+        " | Is Player Attacking: " +
+        attackerIsPlayer
+        );
+        
         combatFormula.InitiateCombat(
         attackerUnit,
         defenderUnit,
@@ -226,12 +236,10 @@ private void MoveEnemy(UnitController enemy, UnitController target)
 
         AddLog(attackerUnit.unitName + " attacked " + defenderUnit.unitName);
 
-        // Testing
-        //if (defenseStats.health <= 0)
-        //{
+        if (defenseStats.health <= 0) {
             AddLog(defenderUnit.unitName + " was defeated!");
             Destroy(defender.gameObject);
-        //}
+        }
 
         if (attackStats.health <= 0)
         {
@@ -304,19 +312,31 @@ private void MoveEnemy(UnitController enemy, UnitController target)
 
     public void UseTheHero()
     {
+        if (!IsPlayerTurn())
+            return;
+
         heroAbilityManager.ActivateHero(GetAllUnits());
     }
 
     public void UseTheDarkness()
     {
+        if (!IsPlayerTurn())
+            return;
+
         heroAbilityManager.ActivateDarkness(GetAllUnits());
     }
 
     public void ApplyAbilityDamage(
-    UnitController target,
-    int damage)
+        UnitController target,
+        int damage)
     {
+        if (target == null)
+            return;
+
         Unit unit = target.GetComponent<Unit>();
+
+        if (unit == null || unit.unitStats == null)
+            return;
 
         unit.unitStats.health = Mathf.Max(
             unit.unitStats.health - damage,
@@ -325,6 +345,7 @@ private void MoveEnemy(UnitController enemy, UnitController target)
 
         if (unit.unitStats.health <= 0)
         {
+            AddLog(unit.unitName + " was defeated!");
             Destroy(target.gameObject);
         }
     }

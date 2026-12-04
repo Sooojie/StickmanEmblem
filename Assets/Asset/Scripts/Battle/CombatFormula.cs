@@ -131,9 +131,8 @@ public class CombatFormula : MonoBehaviour
                 );
             }
         }
-
-        // Attacker performs a double attack.
-        if (AattackSpeed > DattackSpeed+3)
+        if (AattackSpeed > DattackSpeed + 3 &&
+            defender.unitStats.health > 0)
         {
             ResolveAttack(
                 attacker, defender,
@@ -142,11 +141,10 @@ public class CombatFormula : MonoBehaviour
                 attackerIsPlayer,
                 abilityManager
             );
-        
         }
     }
 
-	public int Fight(    Unit A,
+	public int Fight(Unit A,
     Unit B,
     int AAtk,
     int AHit,
@@ -158,12 +156,15 @@ public class CombatFormula : MonoBehaviour
 	{	
 		float HitAttempt = Random.Range(0.0F, 100.0F);
 		float CritAttempt = Random.Range(0.0F, 100.0F);
+        int Crit = 1;
 		int critRate = (A.equippedWeapon.crit + A.unitStats.skill / 2)
                - B.unitStats.luck;
 
         if (abilityManager != null && attackerIsPlayer)
         {
-            critRate += abilityManager.GetCritBonus();
+            critRate += abilityManager.GetCritBonus(
+            A.GetComponent<UnitController>()
+            );
         }
 
         if (critRate > CritAttempt)
@@ -192,24 +193,33 @@ public class CombatFormula : MonoBehaviour
     int DAvo,
     bool attackerIsPlayer,
     HeroAbilityManager abilityManager)
-{
-    int DamageDealt = Fight(
-    attacker,
-    defender,
-    AAtk,
-    AHit,
-    DDef,
-    DRes,
-    DAvo,
-    abilityManager,
-    attackerIsPlayer
-    );
-
-    if (attackerIsPlayer && abilityManager != null)
     {
-        abilityManager.AddMeter(DamageDealt);
+        Debug.Log(
+        "ATTACK EXECUTED: " +
+        attacker.unitName +
+        " attacks " +
+        defender.unitName +
+        " | Is Player Attacking: " +
+        attackerIsPlayer
+        );
+        
+        int DamageDealt = Fight(
+        attacker,
+        defender,
+        AAtk,
+        AHit,
+        DDef,
+        DRes,
+        DAvo,
+        abilityManager,
+        attackerIsPlayer
+        );
+
+        if (attackerIsPlayer && abilityManager != null)
+        {
+            abilityManager.AddMeter(DamageDealt);
+        }
     }
-}
 
 	private int displayHitrate(Unit attacker, 
 	Unit defender, 

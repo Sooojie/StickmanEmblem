@@ -1,5 +1,6 @@
 
 using UnityEngine;
+using System;
 using System.Collections.Generic;
 
 public enum HeroAbility
@@ -22,12 +23,19 @@ public class HeroAbilityManager : MonoBehaviour
 
     public int critBonus = 20;
 
+    public event Action OnMeterChanged;
+
+    public bool CanUseAbility =>
+    meter >= maxMeter && !abilityUsed;
+
     public void AddMeter(int damage)
     {
         if (abilityUsed)
             return;
 
         meter = Mathf.Clamp(meter + damage, 0, maxMeter);
+
+        OnMeterChanged?.Invoke();
     }
 
     public void ActivateHero(List<UnitController> units)
@@ -36,6 +44,7 @@ public class HeroAbilityManager : MonoBehaviour
             return;
 
         abilityUsed = true;
+        OnMeterChanged?.Invoke();
         heroActive = true;
 
         foreach (UnitController controller in units)
@@ -64,25 +73,25 @@ public class HeroAbilityManager : MonoBehaviour
             return;
 
         abilityUsed = true;
+        OnMeterChanged?.Invoke();
         darknessActive = true;
 
         foreach (UnitController controller in units)
         {
-            if (controller == null)
+            // Skip null units and player units
+            if (controller == null || !controller.IsEnemy())
                 continue;
 
             Unit unit = controller.GetComponent<Unit>();
 
+            if (unit == null)
+                continue;
+
             int damage = Mathf.CeilToInt(
-            unit.unitStats.maxHealth * 0.20f
+                unit.unitStats.maxHealth * 0.20f
             );
 
             battleManager.ApplyAbilityDamage(controller, damage);
-
-            unit.unitStats.health = Mathf.Max(
-                unit.unitStats.health - damage,
-                0
-            );
         }
 
         Debug.Log("The Darkness activated!");
@@ -117,5 +126,7 @@ public class HeroAbilityManager : MonoBehaviour
 
         heroActive = false;
         darknessActive = false;
+
+        OnMeterChanged?.Invoke();
     }
 }
