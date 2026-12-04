@@ -7,5 +7,10 @@ public class CampaignNode
 
     public bool isUnlocked;
     public bool isCompleted;
+
+    public CampaignNode getNode(string nodeID)
+    {
+        return CampaignNode;
+    }
     public List<string> ConnectedNodes = new();
 }

@@ -1,20 +1,22 @@
-/*using UnityEngine;
-public class CampaignManger: MonoBehavior
+using UnityEngine;
+
+public class CampaignManager : MonoBehaviour
 {
-    public CampaignManger CurrentCampaign;
+    public Campaign CurrentCampaign;
+
     public CampaignNode CurrentNode;
 
     public void CompleteCurrentNode()
     {
-        CurrentNode.IsCompleted = true;
-        foreach(string nodeID in CurrentNode.ConnectedNodes)
+        CurrentNode.isCompleted = true;
+
+        foreach(string nodeId in CurrentNode.ConnectedNodes)
         {
-            CampaignNode node = CurrentCampaign.GetNode(nodeID);
+            CampaignNode node =
+                CurrentCampaign.getNode(nodeId);
+
             if(node != null)
-            {
-                node.IsUnlocked = true;
-            }
+                node.isUnlocked = true;
         }
     }
-
-}*/
+}
