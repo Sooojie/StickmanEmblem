@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class DefeatAllEnemies
+public class DefeatAllEnemies: MissionObjective
 {
     public List<Unit> listOfEnemies;
     public int totalEnemies;
