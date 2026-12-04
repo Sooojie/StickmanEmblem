@@ -10,10 +10,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 13312, guid: 0000000000000000e000000000000000, type: 0}
-  m_Name: AttackHighlight
+  m_Name: NewTileSet_3
   m_EditorClassIdentifier: UnityEngine.dll::UnityEngine.Tilemaps.Tile
-  m_Sprite: {fileID: -658461270, guid: 060c1f22f632a4b48ac0b09054a504d3, type: 3}
-  m_Color: {r: 0.4339623, g: 0, b: 0.4217463, a: 1}
+  m_Sprite: {fileID: -1838608345, guid: cdd4e72b3b57c814b9b9db26f40291d8, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_Transform:
     e00: 1
     e01: 0

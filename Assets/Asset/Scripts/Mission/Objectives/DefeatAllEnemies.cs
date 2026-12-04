@@ -1,12 +1,9 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class DefeatAllEnemies: MissionObjective
+public class DefeatAllEnemies
 {
-    public DefeatAllEnemies(List<Unit> allEnemies)
-    {
-        List<Unit> listOfEnemies = allEnemies;
-    }
+    public List<Unit> allEnemies;
 
     public MissionObjectiveType ObjectiveType;
 

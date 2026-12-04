@@ -10,10 +10,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 13312, guid: 0000000000000000e000000000000000, type: 0}
-  m_Name: MovementHighlight
+  m_Name: NewTileSet_5
   m_EditorClassIdentifier: UnityEngine.dll::UnityEngine.Tilemaps.Tile
-  m_Sprite: {fileID: -658461270, guid: 060c1f22f632a4b48ac0b09054a504d3, type: 3}
-  m_Color: {r: 0.07537117, g: 0.05971876, b: 0.20754719, a: 1}
+  m_Sprite: {fileID: 1945774479, guid: cdd4e72b3b57c814b9b9db26f40291d8, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_Transform:
     e00: 1
     e01: 0
