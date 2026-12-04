@@ -22,6 +22,7 @@ public class BattleManager : MonoBehaviour
     [Header("Combat")]
     [SerializeField] private UnitSelectionManager selectionManager;
     [SerializeField] private CombatFormula combatFormula;
+    [SerializeField] private HeroAbilityManager heroAbilityManager;
 
     public int CurrentRound => currentRound;
     public TurnState CurrentTurn => currentTurn;
@@ -33,6 +34,8 @@ public class BattleManager : MonoBehaviour
     {
         currentRound = 1;
         currentTurn = TurnState.PlayerTurn;
+
+        heroAbilityManager.ResetAbility();
 
         AddLog("Battle started.");
         NotifyTurnChanged();
@@ -117,6 +120,15 @@ public class BattleManager : MonoBehaviour
         NotifyTurnChanged();
     }
 
+    private List<UnitController> GetAllUnits()
+    {
+        return new List<UnitController>(
+            FindObjectsByType<UnitController>(
+                FindObjectsSortMode.None
+            )
+        );
+    }
+
     private UnitController FindClosestPlayer(UnitController enemy)
     {
         UnitController[] units = FindObjectsByType<UnitController>();
@@ -199,18 +211,35 @@ private void MoveEnemy(UnitController enemy, UnitController target)
         if (attackStats == null || defenseStats == null)
             return;
 
-        combatFormula.InitiateCombat(attackerUnit, defenderUnit, attacker.CurrentCell, defender.CurrentCell);
+
+        bool attackerIsPlayer = !attacker.IsEnemy();
+
+        Debug.Log(
+        "COMBAT START: " +
+        attackerUnit.unitName +
+        " attacks " +
+        defenderUnit.unitName +
+        " | Is Player Attacking: " +
+        attackerIsPlayer
+        );
+        
+        combatFormula.InitiateCombat(
+        attackerUnit,
+        defenderUnit,
+        attacker.CurrentCell,
+        defender.CurrentCell,
+        attackerIsPlayer,
+        heroAbilityManager
+        );
 
         attacker.hasActed = true;
 
         AddLog(attackerUnit.unitName + " attacked " + defenderUnit.unitName);
 
-        // Testing
-        //if (defenseStats.health <= 0)
-        //{
+        if (defenseStats.health <= 0) {
             AddLog(defenderUnit.unitName + " was defeated!");
             Destroy(defender.gameObject);
-        //}
+        }
 
         if (attackStats.health <= 0)
         {
@@ -227,6 +256,11 @@ private void MoveEnemy(UnitController enemy, UnitController target)
 
     public void EndBattle()
     {
+        if (heroAbilityManager != null)
+        {
+            heroAbilityManager.EndHero();
+            heroAbilityManager.EndDarkness();
+        }
         AddLog("Battle ended.");
         NotifyTurnChanged();
         currentTurn = TurnState.BattleOver;
@@ -274,6 +308,46 @@ private void MoveEnemy(UnitController enemy, UnitController target)
 
         selectionManager.ClearSelection();
         EndPlayerTurn();
+    }
+
+    public void UseTheHero()
+    {
+        if (!IsPlayerTurn())
+            return;
+
+        heroAbilityManager.ActivateHero(GetAllUnits());
+    }
+
+    public void UseTheDarkness()
+    {
+        if (!IsPlayerTurn())
+            return;
+
+        heroAbilityManager.ActivateDarkness(GetAllUnits());
+    }
+
+    public void ApplyAbilityDamage(
+        UnitController target,
+        int damage)
+    {
+        if (target == null)
+            return;
+
+        Unit unit = target.GetComponent<Unit>();
+
+        if (unit == null || unit.unitStats == null)
+            return;
+
+        unit.unitStats.health = Mathf.Max(
+            unit.unitStats.health - damage,
+            0
+        );
+
+        if (unit.unitStats.health <= 0)
+        {
+            AddLog(unit.unitName + " was defeated!");
+            Destroy(target.gameObject);
+        }
     }
 
     private void ResetUnitActions(bool enemies)
