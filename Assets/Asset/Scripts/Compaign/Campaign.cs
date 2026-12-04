@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -26,5 +27,10 @@ public class Campaign : Mission
     public void CompleteMission()
     {
         CurrentMissionIndex++;
+    }
+
+    public string getNode(String nodeID)
+    {
+        return "true";
     }
 }

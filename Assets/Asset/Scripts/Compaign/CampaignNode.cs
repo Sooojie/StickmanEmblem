@@ -8,9 +8,9 @@ public class CampaignNode
     public bool isUnlocked;
     public bool isCompleted;
 
-    public CampaignNode getNode(string nodeID)
+    public string getNode(string nodeID)
     {
-        return CampaignNode;
+        return NodeID;
     }
     public List<string> ConnectedNodes = new();
 }

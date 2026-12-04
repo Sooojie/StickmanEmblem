@@ -10,13 +10,11 @@ public class CampaignManager : MonoBehaviour
     {
         CurrentNode.isCompleted = true;
 
-        foreach(string nodeId in CurrentNode.ConnectedNodes)
+        foreach(string nodeID in CurrentNode.ConnectedNodes)
         {
-            CampaignNode node =
-                CurrentCampaign.getNode(nodeId);
+            string node =
+                CurrentCampaign.getNode(nodeID);
 
-            if(node != null)
-                node.isUnlocked = true;
         }
     }
 }
