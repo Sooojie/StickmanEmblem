@@ -1,20 +1,40 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class DefeatAllEnemies
 {
-    public List<Unit> allEnemies;
+    public List<Unit> listOfEnemies;
+    public int totalEnemies;
 
-    public MissionObjectiveType ObjectiveType;
+    public int enemiesDefeated;
 
-    public string Description;
+    public int enemiesLeft;
+    public DefeatAllEnemies(String desc, int turns, List<Unit> allEnemies): base(desc, turns)
+    {
 
-    public string TargetUnitID;
+        listOfEnemies = allEnemies;
+        totalEnemies = allEnemies.Count;
+        enemiesDefeated = 0;
+        enemiesLeft = totalEnemies;
+    }
 
-    public Vector2Int TargetTile;
-
-    public int RequiredTurns;
-
-    public bool IsCompleted;
+    public void updateObjectiveStatus()
+    {
+        for (int i = listOfEnemies.Count - 1; i>= 0; i--)
+            {
+                if(listOfEnemies[i].getCurrentHealth() <= 0)
+                {
+                    listOfEnemies.RemoveAt(i);
+                    enemiesDefeated++;
+                    enemiesLeft--;
+                }
+            
+            }
+        if(listOfEnemies.Count == 0)
+        {
+            IsCompleted = true;
+        }
+    }
 
 }
