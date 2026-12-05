@@ -8,7 +8,9 @@ public class CombatFormula : MonoBehaviour
 	public void InitiateCombat(Unit attacker, 
 	Unit defender, 
 	Vector3Int combatAtkCell,
-	Vector3Int combatDefCell)
+	Vector3Int combatDefCell,
+    bool attackerIsPlayer,
+    HeroAbilityManager abilityManager)
 	{
 		
 	//Terrain bonuses for attacker, and Defender- in alternating Parts.
@@ -39,7 +41,7 @@ public class CombatFormula : MonoBehaviour
 
 		int AAtk = CalcAttack(attacker, EA);
 		int AHit = CalcHit(attacker, EA);
-		int DAtk =  CalcAttack(attacker, ED);
+		int DAtk =  CalcAttack(defender, ED);
 		int DHit = CalcHit(defender, ED);
 		int AattackSpeed = CalcAttackSpeed(attacker);
 		int DattackSpeed = CalcAttackSpeed(defender);
@@ -97,39 +99,127 @@ public class CombatFormula : MonoBehaviour
 		int AAvo = CalcAvo(attacker, AattackSpeed, TAABonus);
 		int DAvo = CalcAvo(defender, DattackSpeed, TDABonus);
 
-		//Now to fill in the actual combat part here eventually tm
-		Fight(attacker, defender, AAtk, AHit, DDef, DRes, DAvo);
-		if (defender.unitStats.health > 0 && (attacker.equippedWeapon.type != "Bow" || attacker.equippedWeapon.type != "Staff"))
-		{
-			Fight(defender, attacker, DAtk, DHit, ADef, ARes, AAvo);
-			if (AattackSpeed + 3 < DattackSpeed)
-			{
-				//double hit, defender.
-				Fight(defender, attacker, DAtk, DHit, ADef, ARes, AAvo);
-			}
-		}
-		if (AattackSpeed > DattackSpeed+3)
-		{
-			//Double Hit, attacker
-			Fight(attacker, defender, AAtk, AHit, DDef, DRes, DAvo);
-		}
-	}
+        ResolveAttack(
+            attacker, defender,
+            AAtk, AHit,
+            DDef, DRes, DAvo,
+            attackerIsPlayer,
+            abilityManager
+        );
 
-	public void Fight(Unit A, Unit B, int AAtk, int AHit, int DDef, int DRes, int DAvo)
+        if (defender.unitStats.health > 0 &&
+            attacker.equippedWeapon.type != "Bow" &&
+            attacker.equippedWeapon.type != "Staff")
+        {
+            ResolveAttack(
+                defender, attacker,
+                DAtk, DHit,
+                ADef, ARes, AAvo,
+                !attackerIsPlayer,
+                abilityManager
+            );
+
+            if (AattackSpeed + 3 < DattackSpeed)
+            {
+                //double hit, defender
+                ResolveAttack(
+                    defender, attacker,
+                    DAtk, DHit,
+                    ADef, ARes, AAvo,
+                    !attackerIsPlayer,
+                    abilityManager
+                );
+            }
+        }
+        if (AattackSpeed > DattackSpeed + 3 &&
+            defender.unitStats.health > 0)
+        {
+            ResolveAttack(
+                attacker, defender,
+                AAtk, AHit,
+                DDef, DRes, DAvo,
+                attackerIsPlayer,
+                abilityManager
+            );
+        }
+    }
+
+	public int Fight(Unit A,
+    Unit B,
+    int AAtk,
+    int AHit,
+    int DDef,
+    int DRes,
+    int DAvo,
+    HeroAbilityManager abilityManager,
+    bool attackerIsPlayer)
 	{	
 		float HitAttempt = Random.Range(0.0F, 100.0F);
 		float CritAttempt = Random.Range(0.0F, 100.0F);
-		int Crit = 1;
+        int Crit = 1;
+		int critRate = (A.equippedWeapon.crit + A.unitStats.skill / 2)
+               - B.unitStats.luck;
 
-		if ((A.equippedWeapon.crit + A.unitStats.skill/2) - (B.unitStats.luck) > CritAttempt)
-		{
-			Crit = 3;
-		}
+        if (abilityManager != null && attackerIsPlayer)
+        {
+            critRate += abilityManager.GetCritBonus(
+            A.GetComponent<UnitController>()
+            );
+        }
+
+        if (critRate > CritAttempt)
+        {
+            Crit = 3;
+        }
 		if (HitAttempt < (float)(AHit-DAvo))
 		{
-			B.unitStats.health = B.unitStats.health - Crit*(AAtk - DDef);		
+		
+            int PotentialDamage = Crit*(AAtk - DDef);
+            int Damage = Mathf.Min(B.unitStats.health, PotentialDamage);
+            B.unitStats.health -= Damage;
+            return Damage;	
 		}
+
+        return 0;
 	}
+
+    private void ResolveAttack(
+    Unit attacker,
+    Unit defender,
+    int AAtk,
+    int AHit,
+    int DDef,
+    int DRes,
+    int DAvo,
+    bool attackerIsPlayer,
+    HeroAbilityManager abilityManager)
+    {
+        Debug.Log(
+        "ATTACK EXECUTED: " +
+        attacker.unitName +
+        " attacks " +
+        defender.unitName +
+        " | Is Player Attacking: " +
+        attackerIsPlayer
+        );
+        
+        int DamageDealt = Fight(
+        attacker,
+        defender,
+        AAtk,
+        AHit,
+        DDef,
+        DRes,
+        DAvo,
+        abilityManager,
+        attackerIsPlayer
+        );
+
+        if (attackerIsPlayer && abilityManager != null)
+        {
+            abilityManager.AddMeter(DamageDealt);
+        }
+    }
 
 	private int displayHitrate(Unit attacker, 
 	Unit defender, 
