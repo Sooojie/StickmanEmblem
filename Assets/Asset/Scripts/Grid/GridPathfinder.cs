@@ -82,6 +82,21 @@ public List<Vector3Int> FindPath(Vector3Int start, Vector3Int target, UnitContro
     // Calculate the cheapest cost to reach a tile using Dijkstra
     public List<Vector3Int> GetReachableCells(Vector3Int start, int movementRange, UnitController unit)
     {
+        Debug.Log("Pathfinder starting at: " + start);
+
+        foreach (Vector3Int direction in directions)
+        {
+            Vector3Int neighbor = start + direction;
+
+            bool walkable = terrainCostManager.IsWalkable(neighbor);
+            bool occupied = UnitOccupancyManager.Instance.IsOccupied(neighbor, unit);
+
+            Debug.Log(
+                "Neighbor: " + neighbor +
+                " | Walkable: " + walkable +
+                " | Occupied: " + occupied
+            );
+        }
         List<Vector3Int> openList = new List<Vector3Int>();
 
         Dictionary<Vector3Int, int> movementCosts = new Dictionary<Vector3Int, int>();

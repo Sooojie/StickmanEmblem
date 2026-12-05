@@ -25,9 +25,16 @@ public class HeroAbilityUI : MonoBehaviour
 
         battleManager.OnTurnChanged += UpdateMeterUI;
 
-        abilityChoicePanel.SetActive(false);
-
         UpdateMeterUI();
+    }
+
+    private void Awake()
+    {
+        if (abilityChoicePanel != null)
+            abilityChoicePanel.SetActive(false);
+
+        if (useAbilityButton != null)
+            useAbilityButton.SetActive(false);
     }
 
     private void OnDestroy()

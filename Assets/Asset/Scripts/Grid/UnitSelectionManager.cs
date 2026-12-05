@@ -44,10 +44,22 @@ public class UnitSelectionManager : MonoBehaviour
 
     public void BeginMoveMode()
     {
+        Debug.Log("BeginMoveMode called!");
+
         ClearHighlights();
         currentMode = UnitActionMode.Move;
 
-        if (selectedUnit != null) ShowMovementRange();
+        if (selectedUnit == null)
+        {
+            Debug.LogError("No selected unit found in UnitSelectionManager!");
+            return;
+        }
+
+        Debug.Log("Selected unit: " + selectedUnit.name);
+        Debug.Log("Current Cell: " + selectedUnit.CurrentCell);
+        Debug.Log("Movement Range: " + selectedUnit.movementRange);
+
+        ShowMovementRange();
     }
 
     public void BeginAttackMode()

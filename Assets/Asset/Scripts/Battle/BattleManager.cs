@@ -285,6 +285,8 @@ private void MoveEnemy(UnitController enemy, UnitController target)
     {
         if (!IsPlayerTurn()) return;
 
+        Debug.Log("Move button clicked!");
+
         selectionManager.BeginMoveMode();
     }
 
