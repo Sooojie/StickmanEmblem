@@ -1750,7 +1750,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HeroAbilityManager
   battleManager: {fileID: 1057629146}
   meter: 0
-  maxMeter: 100
+  maxMeter: 30
   abilityUsed: 0
   heroActive: 0
   darknessActive: 0
@@ -3066,7 +3066,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.38157922, g: 0, b: 0.6132076, a: 0.392}
+  m_Color: {r: 0.38157922, g: 0, b: 0.6132076, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1

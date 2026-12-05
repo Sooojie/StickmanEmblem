@@ -760,11 +760,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a7260315f33bd50438cfbadeaa687fc1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CampaignSceneManager
-  campaignSceneName: Campaign
-  missionSceneNames:
-  - Mission1
-  - Mission2
-  - Mission3
 --- !u!4 &187391695
 Transform:
   m_ObjectHideFlags: 0
@@ -2222,11 +2217,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 5993712263775614027, guid: f5ecc9700c6c8a24791a5780fec12f94, type: 3}
       propertyPath: m_Name
-      value: Knight2
+      value: Knight 2
       objectReference: {fileID: 0}
     - target: {fileID: 7763091081075068471, guid: f5ecc9700c6c8a24791a5780fec12f94, type: 3}
       propertyPath: unitName
-      value: Knight2
+      value: Knight 2
       objectReference: {fileID: 0}
     - target: {fileID: 8864074467550173204, guid: f5ecc9700c6c8a24791a5780fec12f94, type: 3}
       propertyPath: m_LocalPosition.x
@@ -2299,7 +2294,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5993712263775614027, guid: f5ecc9700c6c8a24791a5780fec12f94, type: 3}
       propertyPath: m_Name
-      value: Enemy Knight2
+      value: Enemy Knight 2
       objectReference: {fileID: 0}
     - target: {fileID: 7763091081075068471, guid: f5ecc9700c6c8a24791a5780fec12f94, type: 3}
       propertyPath: unitName
@@ -5978,7 +5973,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.38157922, g: 0, b: 0.6132076, a: 0.392}
+  m_Color: {r: 0.38157922, g: 0, b: 0.6132076, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -6200,8 +6195,8 @@ MonoBehaviour:
   grid: {fileID: 202173679}
   groundTilemap: {fileID: 971628697}
   highlightTilemap: {fileID: 1189155718}
-  movementHighlight: {fileID: 11400000, guid: cc15b64053205f64998f4744995fd029, type: 2}
-  attackHighlight: {fileID: 11400000, guid: 60091f5aa9499c64b8fbcbb309c56087, type: 2}
+  movementHighlight: {fileID: 0}
+  attackHighlight: {fileID: 0}
   pathfinder: {fileID: 1638438189}
   unitStatsDisplay: {fileID: 519687050}
   battleManager: {fileID: 1057629146}
@@ -45134,7 +45129,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HeroAbilityManager
   battleManager: {fileID: 1057629146}
   meter: 0
-  maxMeter: 100
+  maxMeter: 30
   abilityUsed: 0
   heroActive: 0
   darknessActive: 0
