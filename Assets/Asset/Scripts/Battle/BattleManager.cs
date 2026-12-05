@@ -211,7 +211,15 @@ private void MoveEnemy(UnitController enemy, UnitController target)
         if (attackStats == null || defenseStats == null)
             return;
 
+        //animation code added here
+        UnitAnimation animation =
+        attacker.GetComponent<UnitAnimation>();
 
+        if (animation != null)
+        {
+        animation.PlayAttack();
+        }
+        
         bool attackerIsPlayer = !attacker.IsEnemy();
 
         Debug.Log(
