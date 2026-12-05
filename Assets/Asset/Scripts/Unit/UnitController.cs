@@ -21,6 +21,14 @@ public class UnitController : MonoBehaviour
 
     public bool enemy = false;
 
+//connects animations to unit controller (line 25-30) 
+    private UnitAnimation unitAnimation;
+
+    private void Awake()
+    {
+        unitAnimation = GetComponent<UnitAnimation>();
+    }
+
     private void Start()
     {
         grid = FindAnyObjectByType<Grid>(); 
@@ -68,6 +76,10 @@ public class UnitController : MonoBehaviour
     // Moves the unit to the target grid cell
     private IEnumerator MoveRoutine(List<Vector3Int> path)
     {
+        // this statement starts the walking animation
+        if (unitAnimation != null)
+        unitAnimation.PlayWalk();
+        
         for (int i = 1; i < path.Count; i++)
         {
             Vector3Int nextCell = path[i];
@@ -96,6 +108,10 @@ public class UnitController : MonoBehaviour
 
         isMoving = false;
         hasMoved = true;
+
+        //end the movement overall structure
+        if (unitAnimation != null)
+        unitAnimation.PlayIdle();
     }
 
     public bool IsEnemy()
