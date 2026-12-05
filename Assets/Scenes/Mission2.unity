@@ -757,9 +757,15 @@ MonoBehaviour:
   m_GameObject: {fileID: 187391693}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a7260315f33bd50438cfbadeaa687fc1, type: 3}
+  m_Script: {fileID: 11500000, guid: 65207fc8f5bd1304983d7c92d5a68fa1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CampaignSceneManager
+  campaignSceneName: Campaign
+  missionSceneNames:
+  - Mission1
+  - Mission2
+  - Mission3
+  - Campaign
 --- !u!4 &187391695
 Transform:
   m_ObjectHideFlags: 0
@@ -43845,12 +43851,12 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 187391694}
         m_TargetAssemblyTypeName: CampaignSceneManager, Assembly-CSharp
-        m_MethodName: LoadCampaign
-        m_Mode: 1
+        m_MethodName: LoadMission
+        m_Mode: 3
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
+          m_IntArgument: 3
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 0

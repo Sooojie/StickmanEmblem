@@ -10,7 +10,8 @@ public class CampaignSceneManager : MonoBehaviour
     {
         "Mission1",
         "Mission2",
-        "Mission3"
+        "Mission3",
+        "Campaign"
     };
 
     public void LoadMission(int missionIndex)
