@@ -51,10 +51,13 @@ public class HeroAbilityUI : MonoBehaviour
         if (abilityManager == null)
             return;
 
+        meterSlider.minValue = 0;
+        meterSlider.maxValue = abilityManager.maxMeter;
+
+        meterSlider.value = abilityManager.meter;
+
         float percentage =
             (float)abilityManager.meter / abilityManager.maxMeter;
-
-        meterSlider.value = percentage;
 
         meterText.text =
             Mathf.RoundToInt(percentage * 100f) + "%";

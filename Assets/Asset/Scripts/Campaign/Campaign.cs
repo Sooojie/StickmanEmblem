@@ -1,3 +1,4 @@
+/*
 using System.Runtime.InteropServices;
 using UnityEngine;
 
@@ -18,3 +19,4 @@ public class Campaign : MonoBehaviour
 
    // public List<>
 }
+*/

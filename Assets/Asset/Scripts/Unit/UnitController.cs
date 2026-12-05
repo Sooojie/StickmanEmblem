@@ -49,16 +49,18 @@ public class UnitController : MonoBehaviour
     // Move the unit with StartCoroutine
     public void MoveTo(List<Vector3Int> path)
     {
-        if (isMoving || path == null || path.Count < 2) return;
+        if (!CanMove() || path == null || path.Count < 2)
+            return;
 
-        // Reserve the entire path before moving.
         if (!UnitOccupancyManager.Instance.TryReservePath(this, path))
         {
             Debug.Log("Movement path is occupied.");
             return;
         }
 
+        hasMoved = true;
         isMoving = true;
+
         StartCoroutine(MoveRoutine(path));
     }
 

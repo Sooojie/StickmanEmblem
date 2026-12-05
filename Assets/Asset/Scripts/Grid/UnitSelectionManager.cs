@@ -24,6 +24,7 @@ public class UnitSelectionManager : MonoBehaviour
     public BattleManager battleManager;
 
     private UnitController selectedUnit;
+    public UnitController SelectedUnit => selectedUnit;
     private UnitActionMode currentMode = UnitActionMode.None;
 
    private void Update()
@@ -46,14 +47,22 @@ public class UnitSelectionManager : MonoBehaviour
     {
         Debug.Log("BeginMoveMode called!");
 
-        ClearHighlights();
-        currentMode = UnitActionMode.Move;
-
         if (selectedUnit == null)
         {
             Debug.LogError("No selected unit found in UnitSelectionManager!");
             return;
         }
+
+        if (!selectedUnit.CanMove())
+        {
+            Debug.Log("This unit has already moved or acted!");
+            currentMode = UnitActionMode.None;
+            ClearHighlights();
+            return;
+        }
+
+        ClearHighlights();
+        currentMode = UnitActionMode.Move;
 
         Debug.Log("Selected unit: " + selectedUnit.name);
         Debug.Log("Current Cell: " + selectedUnit.CurrentCell);
@@ -64,10 +73,22 @@ public class UnitSelectionManager : MonoBehaviour
 
     public void BeginAttackMode()
     {
+        if (selectedUnit == null)
+        {
+            Debug.Log("No unit selected!");
+            return;
+        }
+
+        if (!selectedUnit.CanAct())
+        {
+            Debug.Log("This unit has already acted!");
+            return;
+        }
+
         ClearHighlights();
         currentMode = UnitActionMode.Attack;
 
-        if (selectedUnit != null) ShowAttackTargets();
+        ShowAttackTargets();
     }
 
     public void BeginItemMode()
@@ -116,29 +137,37 @@ public class UnitSelectionManager : MonoBehaviour
 
     private void HandleUnitClick(UnitController clickedUnit)
     {
-        // Attack mode: clicking an enemy attempts an attack.
-        if (currentMode == UnitActionMode.Attack)
+        if (currentMode == UnitActionMode.Attack && clickedUnit.IsEnemy())
         {
-            if (clickedUnit.IsEnemy())
-            {
-                TryAttackTarget(clickedUnit);
-                return;
-            }
+            TryAttackTarget(clickedUnit);
+            return;
         }
-
-        if (clickedUnit.IsEnemy()) return;
 
         selectedUnit = clickedUnit;
 
         Unit unit = selectedUnit.GetComponent<Unit>();
 
-        if (unit != null && unitStatsDisplay != null) unitStatsDisplay.ShowUnit(unit);
+        if (unit != null && unitStatsDisplay != null)
+        {
+            unitStatsDisplay.ShowUnit(unit);
+        }
 
         ClearHighlights();
 
-        if (currentMode == UnitActionMode.Move) ShowMovementRange();
+        if (!selectedUnit.IsEnemy() && currentMode == UnitActionMode.Move)
+        {
+            if (selectedUnit.CanMove())
+                ShowMovementRange();
+            else
+                Debug.Log("This unit has already moved!");
+        }
 
-        if (currentMode == UnitActionMode.Attack) ShowAttackTargets();
+        // Only show attack targets for player units.
+        if (!selectedUnit.IsEnemy() && currentMode == UnitActionMode.Attack)
+        {
+            if (selectedUnit.CanAct())
+                ShowAttackTargets();
+        }
     }
 
     // Method: ShowMovementRange
@@ -161,10 +190,20 @@ public class UnitSelectionManager : MonoBehaviour
     // Moves unit to selected tile, clear selected unit
     private void TryMoveSelectedUnit(Vector3Int targetCell)
     {
-        if (!highlightTilemap.HasTile(targetCell)) return;
+        if (selectedUnit == null || !selectedUnit.CanMove())
+        {
+            Debug.Log("This unit cannot move again this turn!");
+            return;
+        }
 
-        // Calculate a path from the unit to the destination.
-        List<Vector3Int> path = pathfinder.FindPath(selectedUnit.CurrentCell, targetCell, selectedUnit);
+        if (!highlightTilemap.HasTile(targetCell))
+            return;
+
+        List<Vector3Int> path = pathfinder.FindPath(
+            selectedUnit.CurrentCell,
+            targetCell,
+            selectedUnit
+        );
 
         if (path == null)
         {
@@ -172,12 +211,11 @@ public class UnitSelectionManager : MonoBehaviour
             return;
         }
 
-        // Send the path to the unit.
         selectedUnit.MoveTo(path);
 
         highlightTilemap.ClearAllTiles();
-        selectedUnit = null;
-        unitStatsDisplay.ClearDisplay();
+
+        currentMode = UnitActionMode.None;
     }
 
     private void ShowAttackTargets()

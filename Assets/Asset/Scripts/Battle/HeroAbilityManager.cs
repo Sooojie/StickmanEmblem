@@ -14,7 +14,7 @@ public class HeroAbilityManager : MonoBehaviour
 {
     public BattleManager battleManager;
     public int meter = 0;
-    public int maxMeter = 100;
+    public int maxMeter = 30;
 
     public bool abilityUsed = false;
 
