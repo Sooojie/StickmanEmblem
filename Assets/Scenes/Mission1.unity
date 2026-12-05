@@ -287,7 +287,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HeroAbilityManager
   battleManager: {fileID: 1057629146}
   meter: 0
-  maxMeter: 100
+  maxMeter: 30
   abilityUsed: 0
   heroActive: 0
   darknessActive: 0
@@ -5612,7 +5612,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 5993712263775614027, guid: f5ecc9700c6c8a24791a5780fec12f94, type: 3}
       propertyPath: m_Name
-      value: Knight2
+      value: Knight 2
       objectReference: {fileID: 0}
     - target: {fileID: 7763091081075068471, guid: f5ecc9700c6c8a24791a5780fec12f94, type: 3}
       propertyPath: unitName
@@ -47756,7 +47756,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5993712263775614027, guid: f5ecc9700c6c8a24791a5780fec12f94, type: 3}
       propertyPath: m_Name
-      value: Enemy Knight2
+      value: Enemy Knight 2
       objectReference: {fileID: 0}
     - target: {fileID: 7763091081075068471, guid: f5ecc9700c6c8a24791a5780fec12f94, type: 3}
       propertyPath: unitName
