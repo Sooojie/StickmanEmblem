@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class Mission
+public class Mission1
 {
 public string MissionID;
 public string MissionName;

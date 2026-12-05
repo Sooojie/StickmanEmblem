@@ -1,7 +1,7 @@
 using System.Data;
 using System.Runtime.InteropServices;
 using UnityEngine;
-
+using System.Collections.Generic;
 public class CampaignNode : MonoBehaviour
 {
     public Vector2Int coordinates;
@@ -14,9 +14,9 @@ public class CampaignNode : MonoBehaviour
         beenVisited = false;
     }
 
-    public void updateNodeStatus()
+    public void updateNodeStatus(Unit Hero)
     {
-        if(Unit.Hero.currentLocation == coordinates)
+        if(Hero.getCurrentLocation() == coordinates)
         {
             beenVisited = true;
         }
