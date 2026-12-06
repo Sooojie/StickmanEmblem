@@ -6201,8 +6201,8 @@ MonoBehaviour:
   grid: {fileID: 202173679}
   groundTilemap: {fileID: 971628697}
   highlightTilemap: {fileID: 1189155718}
-  movementHighlight: {fileID: 0}
-  attackHighlight: {fileID: 0}
+  movementHighlight: {fileID: 11400000, guid: f38db5f7791a4ed418af624f4cf45f52, type: 2}
+  attackHighlight: {fileID: 11400000, guid: f38db5f7791a4ed418af624f4cf45f52, type: 2}
   pathfinder: {fileID: 1638438189}
   unitStatsDisplay: {fileID: 519687050}
   battleManager: {fileID: 1057629146}

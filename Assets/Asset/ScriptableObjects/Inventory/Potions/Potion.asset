@@ -15,4 +15,4 @@ MonoBehaviour:
   itemType: 0
   uses: 0
   price: 0
-  healthRestore: 0
+  healthRestore: 5
