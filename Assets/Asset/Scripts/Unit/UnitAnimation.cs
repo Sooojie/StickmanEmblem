@@ -8,9 +8,11 @@ public class UnitAnimation : MonoBehaviour
     [SerializeField] private Animator animator;
 
     [Header("State Names")]
-    public string idleAnimation = "KnightIdle";
-    public string walkAnimation = "KnightWalk";
-    public string attackAnimation = "SwordAttack";
+    [SerializeField] public string idleAnimation;
+    [SerializeField] public string walkAnimation;
+    [SerializeField] public string attackAnimation;
+
+    [SerializeField] private float attackDuration = 0.6f;
 
     private Coroutine attackRoutine;
 
@@ -43,7 +45,7 @@ public class UnitAnimation : MonoBehaviour
         animator.Play(attackAnimation, 0, 0f);
 
         //allow animation to play out
-        yield return new WaitForSeconds(0.5f);
+        yield return new WaitForSeconds(attackDuration);
 
         PlayIdle();
         attackRoutine = null;
