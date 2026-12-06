@@ -1517,6 +1517,33 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 360223161}
   m_CullTransparentMesh: 1
+--- !u!1 &375065569 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5993712263775614027, guid: f5ecc9700c6c8a24791a5780fec12f94, type: 3}
+  m_PrefabInstance: {fileID: 1569879628}
+  m_PrefabAsset: {fileID: 0}
+--- !u!95 &375065575
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 375065569}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 8431b0ae207ebeb4097e76622198d276, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!213 &440397141
 Sprite:
   serializedVersion: 2
@@ -48184,7 +48211,7 @@ PrefabInstance:
     - target: {fileID: 1183669996544040701, guid: f5ecc9700c6c8a24791a5780fec12f94, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: -5920193992245656041, guid: 9c568a73781e54947bd1da62ce489f63, type: 3}
+      objectReference: {fileID: 8192812136519205035, guid: 043b97d49f8037e4ca66ac659c5c9450, type: 3}
     - target: {fileID: 1183669996544040701, guid: f5ecc9700c6c8a24791a5780fec12f94, type: 3}
       propertyPath: m_Color.b
       value: 0.050433397
@@ -48215,11 +48242,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5478948678558655462, guid: f5ecc9700c6c8a24791a5780fec12f94, type: 3}
       propertyPath: m_SpriteTilingProperty.oldSize.x
-      value: 1.92
+      value: 1.9300001
       objectReference: {fileID: 0}
     - target: {fileID: 5478948678558655462, guid: f5ecc9700c6c8a24791a5780fec12f94, type: 3}
       propertyPath: m_SpriteTilingProperty.oldSize.y
-      value: 1.7104176
+      value: 1.7
       objectReference: {fileID: 0}
     - target: {fileID: 5993712263775614027, guid: f5ecc9700c6c8a24791a5780fec12f94, type: 3}
       propertyPath: m_Name
@@ -48287,7 +48314,7 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 5993712263775614027, guid: f5ecc9700c6c8a24791a5780fec12f94, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1855927033}
+      addedObject: {fileID: 375065575}
   m_SourcePrefab: {fileID: 100100000, guid: f5ecc9700c6c8a24791a5780fec12f94, type: 3}
 --- !u!1 &1571712472
 GameObject:
@@ -48864,33 +48891,6 @@ MonoBehaviour:
   m_InstancedGameObject: {fileID: 0}
   m_Flags: 3
   m_ColliderType: 1
---- !u!1 &1855927032 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 5993712263775614027, guid: f5ecc9700c6c8a24791a5780fec12f94, type: 3}
-  m_PrefabInstance: {fileID: 1569879628}
-  m_PrefabAsset: {fileID: 0}
---- !u!95 &1855927033
-Animator:
-  serializedVersion: 7
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1855927032}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 8431b0ae207ebeb4097e76622198d276, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_AnimatePhysics: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &1874275174
 GameObject:
   m_ObjectHideFlags: 0
