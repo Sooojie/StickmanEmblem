@@ -625,6 +625,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 5993712263775614027, guid: f5ecc9700c6c8a24791a5780fec12f94, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1735038232}
+    - targetCorrespondingSourceObject: {fileID: 5993712263775614027, guid: f5ecc9700c6c8a24791a5780fec12f94, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1735038233}
   m_SourcePrefab: {fileID: 100100000, guid: f5ecc9700c6c8a24791a5780fec12f94, type: 3}
 --- !u!114 &64266273
 MonoBehaviour:
@@ -1167,6 +1170,23 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &202438477
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 202438470}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 35bebc283fae35c4f9b91b9363201f99, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UnitAnimation
+  animator: {fileID: 0}
+  idleAnimation: SpearIdle
+  walkAnimation: SpearWalk
+  attackAnimation: SpearAttack
+  attackDuration: 3.833
 --- !u!1 &230699898
 GameObject:
   m_ObjectHideFlags: 0
@@ -1306,6 +1326,23 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &239648899
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 239648892}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 35bebc283fae35c4f9b91b9363201f99, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UnitAnimation
+  animator: {fileID: 0}
+  idleAnimation: ArcherIdle
+  walkAnimation: ArcherWalk
+  attackAnimation: ArcherAttack
+  attackDuration: 3.133
 --- !u!114 &239736489
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1861,6 +1898,23 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &469524988
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 469524981}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 35bebc283fae35c4f9b91b9363201f99, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UnitAnimation
+  animator: {fileID: 0}
+  idleAnimation: KnightIdle
+  walkAnimation: KnightWalk
+  attackAnimation: SwordAttack
+  attackDuration: 2.067
 --- !u!1 &474975598
 GameObject:
   m_ObjectHideFlags: 0
@@ -2253,6 +2307,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 5993712263775614027, guid: f5ecc9700c6c8a24791a5780fec12f94, type: 3}
       insertIndex: -1
       addedObject: {fileID: 469524987}
+    - targetCorrespondingSourceObject: {fileID: 5993712263775614027, guid: f5ecc9700c6c8a24791a5780fec12f94, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 469524988}
   m_SourcePrefab: {fileID: 100100000, guid: f5ecc9700c6c8a24791a5780fec12f94, type: 3}
 --- !u!1 &519420028
 GameObject:
@@ -3037,6 +3094,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 5993712263775614027, guid: f5ecc9700c6c8a24791a5780fec12f94, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1206523245}
+    - targetCorrespondingSourceObject: {fileID: 5993712263775614027, guid: f5ecc9700c6c8a24791a5780fec12f94, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1206523246}
   m_SourcePrefab: {fileID: 100100000, guid: f5ecc9700c6c8a24791a5780fec12f94, type: 3}
 --- !u!1 &777368273
 GameObject:
@@ -3210,6 +3270,23 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &795472554
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 795472547}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 35bebc283fae35c4f9b91b9363201f99, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UnitAnimation
+  animator: {fileID: 0}
+  idleAnimation: MageIdle
+  walkAnimation: MageWalk
+  attackAnimation: MageAttack
+  attackDuration: 2.4
 --- !u!1 &825662838
 GameObject:
   m_ObjectHideFlags: 0
@@ -34440,6 +34517,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 7136969261787338735, guid: a244a77e4ee754b4fad95368ee90e80f, type: 3}
       insertIndex: -1
       addedObject: {fileID: 795472553}
+    - targetCorrespondingSourceObject: {fileID: 7136969261787338735, guid: a244a77e4ee754b4fad95368ee90e80f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 795472554}
   m_SourcePrefab: {fileID: 100100000, guid: a244a77e4ee754b4fad95368ee90e80f, type: 3}
 --- !u!1 &1003556353
 GameObject:
@@ -50805,6 +50885,23 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &1206523246
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1206523244}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 35bebc283fae35c4f9b91b9363201f99, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UnitAnimation
+  animator: {fileID: 0}
+  idleAnimation: KnightIdle
+  walkAnimation: KnightWalk
+  attackAnimation: SwordAttack
+  attackDuration: 2.067
 --- !u!1 &1223529304
 GameObject:
   m_ObjectHideFlags: 0
@@ -51310,6 +51407,23 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &1296446860
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1296446853}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 35bebc283fae35c4f9b91b9363201f99, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UnitAnimation
+  animator: {fileID: 0}
+  idleAnimation: SpearIdle
+  walkAnimation: SpearWalk
+  attackAnimation: SpearAttack
+  attackDuration: 3.833
 --- !u!1 &1383489900
 GameObject:
   m_ObjectHideFlags: 0
@@ -56840,6 +56954,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 2362314959309393470, guid: 879ff3b20a7c02b499597e8f0d62f201, type: 3}
       insertIndex: -1
       addedObject: {fileID: 239648898}
+    - targetCorrespondingSourceObject: {fileID: 2362314959309393470, guid: 879ff3b20a7c02b499597e8f0d62f201, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 239648899}
   m_SourcePrefab: {fileID: 100100000, guid: 879ff3b20a7c02b499597e8f0d62f201, type: 3}
 --- !u!1 &1473755492
 GameObject:
@@ -57094,6 +57211,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 338387476651576586, guid: c50e6b0a1d853e946a548b8d774482e7, type: 3}
       insertIndex: -1
       addedObject: {fileID: 202438476}
+    - targetCorrespondingSourceObject: {fileID: 338387476651576586, guid: c50e6b0a1d853e946a548b8d774482e7, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 202438477}
   m_SourcePrefab: {fileID: 100100000, guid: c50e6b0a1d853e946a548b8d774482e7, type: 3}
 --- !u!114 &1511304791
 MonoBehaviour:
@@ -57430,6 +57550,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 5993712263775614027, guid: f5ecc9700c6c8a24791a5780fec12f94, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1695074904}
+    - targetCorrespondingSourceObject: {fileID: 5993712263775614027, guid: f5ecc9700c6c8a24791a5780fec12f94, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1695074905}
   m_SourcePrefab: {fileID: 100100000, guid: f5ecc9700c6c8a24791a5780fec12f94, type: 3}
 --- !u!1001 &1638232298
 PrefabInstance:
@@ -57550,6 +57673,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 338387476651576586, guid: c50e6b0a1d853e946a548b8d774482e7, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1296446859}
+    - targetCorrespondingSourceObject: {fileID: 338387476651576586, guid: c50e6b0a1d853e946a548b8d774482e7, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1296446860}
   m_SourcePrefab: {fileID: 100100000, guid: c50e6b0a1d853e946a548b8d774482e7, type: 3}
 --- !u!1 &1638438188
 GameObject:
@@ -57699,6 +57825,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 3708146030800754847, guid: 45d96d6cc7b74ba44b66984ea95c0d5a, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1947979006}
+    - targetCorrespondingSourceObject: {fileID: 3708146030800754847, guid: 45d96d6cc7b74ba44b66984ea95c0d5a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1947979007}
   m_SourcePrefab: {fileID: 100100000, guid: 45d96d6cc7b74ba44b66984ea95c0d5a, type: 3}
 --- !u!1 &1652790344
 GameObject:
@@ -57864,6 +57993,23 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &1695074905
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1695074898}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 35bebc283fae35c4f9b91b9363201f99, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UnitAnimation
+  animator: {fileID: 0}
+  idleAnimation: KnightIdle
+  walkAnimation: KnightWalk
+  attackAnimation: SwordAttack
+  attackDuration: 2.067
 --- !u!1 &1696822571 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 3708146030800754847, guid: 45d96d6cc7b74ba44b66984ea95c0d5a, type: 3}
@@ -57891,6 +58037,23 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &1696822578
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1696822571}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 35bebc283fae35c4f9b91b9363201f99, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UnitAnimation
+  animator: {fileID: 0}
+  idleAnimation: AxemanIdle
+  walkAnimation: AxemanWalk
+  attackAnimation: AxemanAttack
+  attackDuration: 2.633
 --- !u!1 &1697758098
 GameObject:
   m_ObjectHideFlags: 0
@@ -58100,6 +58263,23 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &1735038233
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1735038226}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 35bebc283fae35c4f9b91b9363201f99, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UnitAnimation
+  animator: {fileID: 0}
+  idleAnimation: KnightIdle
+  walkAnimation: KnightWalk
+  attackAnimation: SwordAttack
+  attackDuration: 2.067
 --- !u!1 &1779738900
 GameObject:
   m_ObjectHideFlags: 0
@@ -58519,6 +58699,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 3708146030800754847, guid: 45d96d6cc7b74ba44b66984ea95c0d5a, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1696822577}
+    - targetCorrespondingSourceObject: {fileID: 3708146030800754847, guid: 45d96d6cc7b74ba44b66984ea95c0d5a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1696822578}
   m_SourcePrefab: {fileID: 100100000, guid: 45d96d6cc7b74ba44b66984ea95c0d5a, type: 3}
 --- !u!1 &1947979000 stripped
 GameObject:
@@ -58547,6 +58730,23 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &1947979007
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1947979000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 35bebc283fae35c4f9b91b9363201f99, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UnitAnimation
+  animator: {fileID: 0}
+  idleAnimation: AxemanIdle
+  walkAnimation: AxemanWalk
+  attackAnimation: AxemanAttack
+  attackDuration: 2.633
 --- !u!1 &2004721849
 GameObject:
   m_ObjectHideFlags: 0
@@ -58946,6 +59146,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 5993712263775614027, guid: f5ecc9700c6c8a24791a5780fec12f94, type: 3}
       insertIndex: -1
       addedObject: {fileID: 5197425787757342711}
+    - targetCorrespondingSourceObject: {fileID: 5993712263775614027, guid: f5ecc9700c6c8a24791a5780fec12f94, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5197425787757342712}
   m_SourcePrefab: {fileID: 100100000, guid: f5ecc9700c6c8a24791a5780fec12f94, type: 3}
 --- !u!1 &5197425787757342709 stripped
 GameObject:
@@ -58974,6 +59177,23 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &5197425787757342712
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5197425787757342709}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 35bebc283fae35c4f9b91b9363201f99, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UnitAnimation
+  animator: {fileID: 0}
+  idleAnimation: KnightIdle
+  walkAnimation: KnightWalk
+  attackAnimation: SwordAttack
+  attackDuration: 2.067
 --- !u!1001 &9015865121069310516
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -59077,6 +59297,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 2362314959309393470, guid: 879ff3b20a7c02b499597e8f0d62f201, type: 3}
       insertIndex: -1
       addedObject: {fileID: 9015865121069310518}
+    - targetCorrespondingSourceObject: {fileID: 2362314959309393470, guid: 879ff3b20a7c02b499597e8f0d62f201, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 9015865121069310519}
   m_SourcePrefab: {fileID: 100100000, guid: 879ff3b20a7c02b499597e8f0d62f201, type: 3}
 --- !u!1 &9015865121069310517 stripped
 GameObject:
@@ -59105,6 +59328,23 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &9015865121069310519
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9015865121069310517}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 35bebc283fae35c4f9b91b9363201f99, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UnitAnimation
+  animator: {fileID: 0}
+  idleAnimation: ArcherIdle
+  walkAnimation: ArcherWalk
+  attackAnimation: ArcherAttack
+  attackDuration: 3.133
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
